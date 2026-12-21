@@ -3986,11 +3986,18 @@ async function begin(){
  paths=meta[5].split('|').map(v=>{let [label,n]=v.split('~');return [label,words(n).map(Number)]});
  links=meta[10].split('|').map(v=>v.split(/~(?=https:)/));patterns=meta[9].split('~');
  notes=Object.fromEntries(meta[11].split('|').map(v=>{const [id,i]=v.split('~');return [id,meta[8].split('|')[i]]}));
- prepareReading();bindBook();addEventListener('hashchange',event=>{
-  if(location.hash||!hosted)route(event)
+ prepareReading();bindBook();
+ // Traversing between paths can change the fragment without a hashchange event.
+ // A single traversal can also emit both events. Render the destination once.
+ let traversed='';
+ addEventListener('popstate',event=>{
+  traversed=location.href;
+  route(event)
  });
- // Path-only history entries do not fire a hashchange event.
- if(hosted)addEventListener('popstate',event=>{if(!location.hash)route(event)});
+ addEventListener('hashchange',event=>{
+  if(!event?.newURL||event.newURL!==traversed)route(event);
+  traversed=''
+ });
  route()
 }
 begin().catch(e=>{page.replaceChildren();const b=document.createElement('button');b.textContent='Retry';b.onclick=()=>location.reload();page.append(b);throw e})
