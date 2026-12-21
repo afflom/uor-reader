@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "UOR Reader",
+  "short_name": "UOR Reader",
+  "description": "How little can we keep and still answer a question exactly? Follow one arrow through 50 illustrated chapters on geometry, information theory, and digital physics.",
+  "lang": "en-US",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "theme_color": "#faf4ee",
+  "background_color": "#faf4ee",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Contents",
+      "url": "./#contents"
+    },
+    {
+      "name": "Figures",
+      "url": "./#plates"
+    },
+    {
+      "name": "Atlas",
+      "url": "./#atlas"
+    },
+    {
+      "name": "Search",
+      "url": "./#search"
+    }
+  ]
+}
